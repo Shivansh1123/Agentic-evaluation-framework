@@ -1,0 +1,37 @@
+# Enhanced Hallucination Detection Configuration
+
+# Main system settings
+enable_external_verification: true
+logging_level: INFO
+
+# Threshold settings
+thresholds:
+  high_hallucination: 0.7
+  medium_hallucination: 0.4
+  factual_accuracy_weight: 0.25
+  contradiction_weight: 0.25
+  uncertainty_weight: 0.15
+  external_verification_weight: 0.35
+
+# External knowledge integration
+external_knowledge:
+  # Basic settings
+  timeout: 10
+  max_concurrent: 3
+  cache_ttl: 3600
+  
+  # Wikipedia (Free - Recommended)
+  wikipedia_enabled: true
+  
+  # Wikidata (Free - Good for structured data)
+  wikidata_enabled: true
+  
+  # Google Fact Check API (Requires API key)
+  google_factcheck_enabled: false
+  google_api_key: "YOUR_API_KEY_HERE"
+
+# Performance settings
+performance:
+  max_claims_per_request: 5
+  cache_max_entries: 1000
+  request_retry_count: 2

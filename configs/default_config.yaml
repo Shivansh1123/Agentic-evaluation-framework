@@ -1,0 +1,27 @@
+# Agentic Evaluation Framework Configuration
+
+# Dimension weights (must sum to 1.0)
+dimension_weights:
+  instruction_following: 0.3
+  hallucination_detection: 0.3
+  assumption_control: 0.2
+  coherence_accuracy: 0.2
+
+# Processing configuration
+batch_size: 32
+max_workers: 4
+timeout_seconds: 300
+
+# Scoring thresholds
+hallucination_threshold: 0.3
+coherence_threshold: 0.5
+instruction_threshold: 0.7
+
+# Model configurations
+embedding_model: "all-MiniLM-L6-v2"
+llm_judge_model: "gpt-3.5-turbo"
+
+# Feature toggles
+enable_verbalizer_testing: true
+enable_entropy_analysis: true
+enable_knowledge_validation: true
